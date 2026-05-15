@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas Logistics | Delivery Details</title>
+    <style>
+        :root {
+            --neon-purple: #bc13fe;
+            --dark-red: #8b0000;
+            --glass-white: rgba(255, 255, 255, 0.12);
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+        body {
+            margin: 0; padding: 20px; min-height: 100vh;
+            background: linear-gradient(225deg, var(--dark-red) 0%, #0f001a 50%, var(--neon-purple) 100%);
+            background-attachment: fixed;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .form-container { width: 100%; max-width: 500px; }
+
+        .brand-header { width: 100%; margin-bottom: 25px; text-align: center; }
+        .header-image { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+
+        .form-row {
+            background: var(--glass-white); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            padding: 20px; margin-bottom: 15px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        label { display: block; margin-bottom: 10px; font-weight: bold; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+
+        input, select, textarea {
+            width: 100%; padding: 12px; border-radius: 8px; border: none; background: rgba(255, 255, 255, 0.9); font-size: 1rem;
+        }
+
+        .submit-btn {
+            width: 100%; padding: 18px; background: var(--neon-purple); color: white; border: none;
+            border-radius: 50px; font-size: 1.2rem; font-weight: bold; cursor: pointer;
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.5); transition: 0.3s;
+        }
+
+        .submit-btn:disabled { background: #555; cursor: not-allowed; }
+
+        /* Status Messages */
+        #status-success, #status-error { display: none; text-align: center; color: white; padding: 40px; }
+        #status-success h2 { color: #00ffcc; text-shadow: 0 0 10px #00ffcc; }
+        #status-error { color: #ff4d4d; }
+
+        .footer-note { text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="brand-header">
+        <img src="https://i.ibb.co/pB7cLdY0/IMG-20260514-225934.jpg" alt="Atlas Logistics" class="header-image">
+    </div>
+
+    <!-- Success Message Container -->
+    <div id="status-success">
+        <h2>تم الإرسال بنجاح</h2>
+        <p>شكراً لتعاملك مع Atlas Logistics.</p>
+    </div>
+
+    <!-- The Form -->
+    <form id="delivery-form" action="https://api.staticforms.xyz/submit" method="POST">
+        <input type="hidden" name="accessKey" value="sf_452c7c4f8a0592e960c299a9">
+        <input type="hidden" name="subject" value="Atlas Logistics - New Delivery Order">
+        
+        <!-- Error Message (Displays inside form context) -->
+        <div id="status-error">خطأ في الإرسال، يرجى المحاولة مرة أخرى.</div>
+
+        <div class="form-row">
+            <label>الاسم ثنائي</label>
+            <input type="text" name="name" placeholder="مثال: احمد محمد" required>
+        </div>
+
+        <div class="form-row">
+            <label>المحافظة</label>
+            <select name="$governorate" required>
+                <option value="" disabled selected>اختر المحافظة</option>
+                <option value="Alexandria">الإسكندرية</option>
+                <option value="Cairo">القاهرة</option>
+                <option value="Giza">الجيزة</option>
+                <option value="Dakahlia">الدقهلية</option>
+<option value="Beheira">البحيرة</option>
+<option value="Kafr El Sheikh">كفر الشيخ</option>
+<option value="Gharbia">الغربية</option>
+<option value="Monufia">المنوفية</option>
+<option value="Sharqia">الشرقية</option>
+<option value="Damietta">دمياط</option>
+<option value="Qalyubia">القليوبية</option>
+
+<option value="Port Said">بورسعيد</option>
+<option value="Ismailia">الإسماعيلية</option>
+<option value="Suez">السويس</option>
+
+<option value="Faiyum">الفيوم</option>
+<option value="Beni Suef">بني سويف</option>
+<option value="Minya">المنيا</option>
+<option value="Asyut">أسيوط</option>
+<option value="Sohag">سوهاج</option>
+<option value="Qena">قنا</option>
+<option value="Luxor">الأقصر</option>
+<option value="Aswan">أسوان</option>
+
+<option value="Red Sea">البحر الأحمر</option>
+<option value="New Valley">الوادي الجديد</option>
+<option value="Matrouh">مطروح</option>
+<option value="North Sinai">شمال سيناء</option>
+<option value="South Sinai">جنوب سيناء</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label>العنوان بالتفصيل</label>
+            <textarea name="message" rows="3" placeholder="مثال: شارع 21 من شارع محمد مختار - المندرة" required></textarea>
+        </div>
+
+        <div class="form-row">
+            <label>رقم الهاتف</label>
+            <input type="tel" name="phone" placeholder="01XXXXXXXXX" required>
+        </div>
+
+        <button type="submit" id="submit-button" class="submit-btn">إرسال التفاصيل</button>
+
+        <div class="footer-note">جميع البيانات محمية طبقًا لسياسة ATLAS ولا يديرها طرف ثالث</div>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('delivery-form');
+    const successMsg = document.getElementById('status-success');
+    const errorMsg = document.getElementById('status-error');
+    const btn = document.getElementById('submit-button');
+
+    form.onsubmit = async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.innerText = "...جاري الإرسال";
+        errorMsg.style.display = 'none';
+
+        const formData = new FormData(form);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: json
+            });
+
+            if (response.ok) {
+                form.style.display = 'none'; // Hide form completely
+                successMsg.style.display = 'block'; // Show success message
+            } else {
+                throw new Error();
+            }
+        } catch (error) {
+            btn.disabled = false;
+            btn.innerText = "إرسال التفاصيل";
+            errorMsg.style.display = 'block';
+        }
+    };
+</script>
+
+</body>
+</html>
